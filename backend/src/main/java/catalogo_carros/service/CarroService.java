@@ -68,4 +68,29 @@ public class CarroService {
 
         return carroRepository.save(carro);
     }
+
+    public List<Carro> pesquisarCarros(
+            String marca,
+            String modelo,
+            String placa,
+            String cor,
+            Integer anoMin,
+            Integer anoMax,
+            Double precoMin,
+            Double precoMax,
+            String direcao) {
+
+        Sort sort = Sort.unsorted();
+
+        if ("asc".equalsIgnoreCase(direcao)) {
+            sort = Sort.by("preco").ascending();
+        } else if ("desc".equalsIgnoreCase(direcao)) {
+            sort = Sort.by("preco").descending();
+        }
+
+        return carroRepository.pesquisarCarros(
+                marca, modelo, placa, cor,
+                anoMin, anoMax, precoMin, precoMax, sort
+        );
+    }
 }

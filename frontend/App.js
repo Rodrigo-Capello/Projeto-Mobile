@@ -8,7 +8,17 @@ const Stack = createNativeStackNavigator();
 export default function App() {
     return (
         <NavigationContainer>
-            <Stack.Navigator>
+            <Stack.Navigator
+                screenOptions={{
+                    headerStyle: {
+                        backgroundColor: '#1E1E1E'
+                    },
+                    headerTintColor: '#F5F5F5',
+                    headerTitleStyle: {
+                        fontWeight: 'bold'
+                    }
+                }}
+            >
                 <Stack.Screen
                     name="CarroList"
                     component={CarroListScreen}

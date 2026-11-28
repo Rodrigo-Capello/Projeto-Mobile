@@ -58,4 +58,22 @@ public class CarroController {
         return carroService.listarOrdenadoPorPreco(direcao);
     }
 
+    @GetMapping("/carros/pesquisa-avancada")
+    public List<Carro> pesquisarCarrosAvancado(
+            @RequestParam(required = false) String marca,
+            @RequestParam(required = false) String modelo,
+            @RequestParam(required = false) String placa,
+            @RequestParam(required = false) String cor,
+            @RequestParam(required = false) Integer anoMin,
+            @RequestParam(required = false) Integer anoMax,
+            @RequestParam(required = false) Double precoMin,
+            @RequestParam(required = false) Double precoMax,
+            @RequestParam(required = false) String direcao) {
+
+        return carroService.pesquisarCarros(
+                marca, modelo, placa, cor,
+                anoMin, anoMax, precoMin, precoMax, direcao
+        );
+    }
+
 }
