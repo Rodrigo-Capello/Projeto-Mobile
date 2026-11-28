@@ -4,13 +4,20 @@ import { View, FlatList, Text, TouchableOpacity, TextInput, Alert, StyleSheet } 
 import api from '../services/api';
 import CarroItem from '../components/CarroItem';
 
-export default function CarroListScreen({ navigation }) {
+export default function CarroListScreen({ navigation, route }) {
     const [carros, setCarros] = useState([]);
-    const [modelo, setModelo] = useState('');
+    const [filtros, setFiltros] = useState({});
+    const [direcao, setDirecao] = useState(null);
 
-    async function carregarCarros() {
+    async function carregarCarros(filtrosAtuais = filtros, direcaoAtual = direcao) {
         try {
-            const response = await api.get('/carros');
+            const response = await api.get('/carros/pesquisa-avancada', {
+                params: {
+                    ...filtrosAtuais,
+                    direcao: direcaoAtual
+                }
+            });
+
             setCarros(response.data);
         } catch (error) {
             Alert.alert('Erro', 'Não foi possível carregar os carros.');
@@ -33,26 +40,8 @@ export default function CarroListScreen({ navigation }) {
         }
     }
 
-    async function pesquisarCarros(params) {
-        try {
-            const response = await api.get('/carros/pesquisar', {
-                params: {modelo: modelo }
-            });
-            setCarros(response.data);
-        } catch (error) {
-            Alert.alert('Erro', 'Não foi possível pesquisar.');
-        }
-    }
-
-    async function ordenarCarros(direcao) {
-        try {
-            const response = await api.get('/carros/ordenar', {
-                params: { direcao: direcao }
-            });
-            setCarros(response.data);
-        } catch (error) {
-            Alert.alert('Erro', 'Não foi possível ordenar os carros.');
-        }
+    function ordenarCarros(novaDirecao) {
+        setDirecao(novaDirecao);
     }
 
     function confirmarExclusao(id) {
@@ -72,10 +61,20 @@ export default function CarroListScreen({ navigation }) {
             ]
         );
     }
+
+    function mostrarTodos() {
+        navigation.setParams({ filtros: undefined });
+        setFiltros({});
+        setDirecao(null);
+    }
+
     useFocusEffect(
         useCallback(() => {
-            carregarCarros();
-        }, [])
+            const novosFiltros = route.params?.filtros ?? filtros;
+
+            setFiltros(novosFiltros);
+            carregarCarros(novosFiltros, direcao);
+        }, [route.params?.filtros, filtros, direcao])
     );
 
     return (
@@ -87,28 +86,17 @@ export default function CarroListScreen({ navigation }) {
                 <Text style={styles.textoBotao}>Cadastrar carro</Text>
             </TouchableOpacity>
 
-            <TextInput
-                style={styles.input}
-                placeholder="Pesquisar por modelo"
-                placeholderTextColor="#999999"
-                value={modelo}
-                onChangeText={setModelo}
-            />
+            <TouchableOpacity
+                style={[styles.botao, styles.botaoSecundario]}
+                onPress={() => navigation.navigate('CarroSearch')}
+            >
+                <Text style={styles.textoBotao}>Pesquisa avançada</Text>
+            </TouchableOpacity>
 
             <View style={styles.acoes}>
                 <TouchableOpacity
-                    style={[styles.botao, styles.botaoPrincipal, styles.botaoLinha]}
-                    onPress={pesquisarCarros}
-                >
-                    <Text style={styles.textoBotao}>Pesquisar</Text>
-                </TouchableOpacity>
-
-                <TouchableOpacity
                     style={[styles.botao, styles.botaoSecundario, styles.botaoLinha]}
-                    onPress={() => {
-                        setModelo('');
-                        carregarCarros();
-                    }}
+                    onPress={mostrarTodos}
                 >
                     <Text style={styles.textoBotao}>Mostrar todos</Text>
                 </TouchableOpacity>

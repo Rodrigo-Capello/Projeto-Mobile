@@ -48,16 +48,6 @@ public class CarroController {
         return ResponseEntity.noContent().build();
     }
 
-    @GetMapping("/carros/pesquisar")
-    public List<Carro> pesquisarCarros(@RequestParam String modelo) {
-        return carroService.buscarPorModelo(modelo);
-    }
-
-    @GetMapping("/carros/ordenar")
-    public List<Carro> ordenarCarros(@RequestParam String direcao) {
-        return carroService.listarOrdenadoPorPreco(direcao);
-    }
-
     @GetMapping("/carros/pesquisa-avancada")
     public List<Carro> pesquisarCarrosAvancado(
             @RequestParam(required = false) String marca,

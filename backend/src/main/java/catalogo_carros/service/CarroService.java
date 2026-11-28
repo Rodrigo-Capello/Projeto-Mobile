@@ -40,21 +40,6 @@ public class CarroService {
         carroRepository.deleteById(id);
     }
 
-    public List<Carro> buscarPorModelo(String modelo) {
-        return carroRepository.findByModeloIgnoreCase(modelo);
-    }
-
-    public List<Carro> listarOrdenadoPorPreco(String direcao) {
-        Sort sort;
-
-        if (direcao.equalsIgnoreCase("desc")) {
-            sort = Sort.by("preco").descending();
-        } else {
-            sort = Sort.by("preco").ascending();
-        }
-        return carroRepository.findAll(sort);
-    }
-
     public Carro atualizarCarro(Long id, Carro carroAtualizado) {
         Carro carro = carroRepository.findById(id)
                 .orElseThrow(() -> new CarroNaoEncontradoException(id));

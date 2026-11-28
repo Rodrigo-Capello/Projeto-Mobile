@@ -10,8 +10,6 @@ import java.util.List;
 
 public interface CarroRepository extends JpaRepository<Carro, Long> {
 
-    List<Carro> findByModeloIgnoreCase(String modelo);
-
     @Query("""
     SELECT c FROM Carro c
     WHERE (:marca IS NULL OR LOWER(c.marca) = LOWER(:marca))
