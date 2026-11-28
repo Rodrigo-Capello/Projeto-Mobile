@@ -1,22 +1,111 @@
-import { View, Text, Button } from 'react-native';
+import { View, Text, TouchableOpacity, StyleSheet } from 'react-native';
 
 export default function CarroItem({ carro, onEditar, onExcluir }) {
     return (
-        <View>
-            <Text>{carro.marca} {carro.modelo}</Text>
-            <Text>Ano: {carro.ano}</Text>
-            <Text>Placa: {carro.placa}</Text>
-            <Text>Cor: {carro.cor}</Text>
-            <Text>Preço: R$ {carro.preco}</Text>
+        <View style={styles.card}>
+            <View style={styles.informacoes}>
+                <View style={styles.principal}>
+                    <Text style={styles.titulo}>
+                        {carro.marca} {carro.modelo}
+                    </Text>
+                    <Text style={styles.preco}>R$ {carro.preco}</Text>
+                </View>
 
-            <Button
-                title="Editar"
-                onPress={() => onEditar(carro)}
-            />
-            <Button
-                title="Excluir"
-                onPress={() => onExcluir(carro.id)}
-            />
+                <View style={styles.detalhes}>
+                    <Text style={styles.texto}>Ano: {carro.ano}</Text>
+                    <Text style={styles.texto}>Placa: {carro.placa}</Text>
+                    <Text style={styles.texto}>Cor: {carro.cor}</Text>
+                </View>
+            </View>
+            <View style={styles.acoes}>
+                <TouchableOpacity
+                    style={[styles.botao, styles.editar]}
+                    onPress={() => onEditar(carro)}
+                >
+                    <Text style={styles.textoBotao}>Editar</Text>
+                </TouchableOpacity>
+
+                <TouchableOpacity
+                    style={[styles.botao, styles.excluir]}
+                    onPress={() => onExcluir(carro.id)}
+                >
+                    <Text style={styles.textoBotao}>Excluir</Text>
+                </TouchableOpacity>
+            </View>
         </View>
     );
 }
+
+
+const styles = StyleSheet.create({
+    card: {
+        backgroundColor: '#1E1E1E',
+        borderWidth: 1,
+        borderColor: '#333333',
+        borderRadius: 10,
+        padding: 16,
+        marginBottom: 12
+    },
+
+    titulo: {
+        color: '#F5F5F5',
+        fontSize: 20,
+        fontWeight: 'bold',
+        marginBottom: 8
+    },
+
+    texto: {
+        color: '#BBBBBB',
+        fontSize: 14,
+        marginBottom: 4
+    },
+    
+    preco: {
+        color: '#F5F5F5',
+        fontSize: 22,
+        fontWeight: 'bold',
+    },
+
+    acoes: {
+    flexDirection: 'row',
+    gap: 10
+    },
+
+    botao: {
+        flex: 1,
+        padding: 12,
+        borderRadius: 5,
+        borderWidth: 1
+    },
+
+    editar: {
+        backgroundColor: '#3D566E',
+        borderColor: '#627D94'
+    },
+
+    excluir: {
+        backgroundColor: '#703D42',
+        borderColor: '#986269'
+    },
+
+    textoBotao: {
+        color: '#F5F5F5',
+        fontWeight: 'bold',
+        textAlign: 'center'
+    },
+
+    informacoes: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    marginBottom: 12,
+    gap: 10
+    },
+
+    principal: {
+        flex: 3
+    },
+
+    detalhes: {
+        flex: 2
+    }
+});

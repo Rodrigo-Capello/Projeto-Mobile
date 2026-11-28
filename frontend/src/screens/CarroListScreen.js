@@ -1,6 +1,6 @@
 import { useState, useCallback } from 'react';
 import { useFocusEffect } from '@react-navigation/native';
-import { View, FlatList, Button, TextInput, Alert } from 'react-native';
+import { View, FlatList, Text, TouchableOpacity, TextInput, Alert, StyleSheet } from 'react-native';
 import api from '../services/api';
 import CarroItem from '../components/CarroItem';
 
@@ -79,40 +79,56 @@ export default function CarroListScreen({ navigation }) {
     );
 
     return (
-        <View>
-            <Button
-                title="Cadastrar carro"
+        <View style={styles.container}>
+            <TouchableOpacity
+                style={[styles.botao, styles.botaoPrincipal]}
                 onPress={() => navigation.navigate('CarroForm')}
-            />
+            >
+                <Text style={styles.textoBotao}>Cadastrar carro</Text>
+            </TouchableOpacity>
 
             <TextInput
+                style={styles.input}
                 placeholder="Pesquisar por modelo"
+                placeholderTextColor="#999999"
                 value={modelo}
                 onChangeText={setModelo}
             />
 
-            <Button
-                title="Pesquisar"
-                onPress={pesquisarCarros}
-            />
+            <View style={styles.acoes}>
+                <TouchableOpacity
+                    style={[styles.botao, styles.botaoPrincipal, styles.botaoLinha]}
+                    onPress={pesquisarCarros}
+                >
+                    <Text style={styles.textoBotao}>Pesquisar</Text>
+                </TouchableOpacity>
 
-            <Button
-                title="Mostrar todos"
-                onPress={() => {
-                    setModelo('');
-                    carregarCarros();
-                }}
-            />
+                <TouchableOpacity
+                    style={[styles.botao, styles.botaoSecundario, styles.botaoLinha]}
+                    onPress={() => {
+                        setModelo('');
+                        carregarCarros();
+                    }}
+                >
+                    <Text style={styles.textoBotao}>Mostrar todos</Text>
+                </TouchableOpacity>
+            </View>
 
-            <Button
-                title="Menor preço"
-                onPress={() => ordenarCarros('asc')}
-            />
+            <View style={styles.acoes}>
+                <TouchableOpacity
+                    style={[styles.botao, styles.botaoSecundario, styles.botaoLinha]}
+                    onPress={() => ordenarCarros('asc')}
+                >
+                    <Text style={styles.textoBotao}>Menor preço</Text>
+                </TouchableOpacity>
 
-            <Button
-                title="Maior preço"
-                onPress={() => ordenarCarros('desc')}
-            />
+                <TouchableOpacity
+                    style={[styles.botao, styles.botaoSecundario, styles.botaoLinha]}
+                    onPress={() => ordenarCarros('desc')}
+                >
+                    <Text style={styles.textoBotao}>Maior preço</Text>
+                </TouchableOpacity>
+            </View>
 
             <FlatList
                 data={carros}
@@ -128,3 +144,56 @@ export default function CarroListScreen({ navigation }) {
         </View>
     );
 }
+
+
+const styles = StyleSheet.create({
+    container: {
+        flex: 1,
+        backgroundColor: '#121212',
+        padding: 12
+    },
+
+    input: {
+        backgroundColor: '#1E1E1E',
+        color: '#F5F5F5',
+        borderWidth: 1,
+        borderColor: '#444444',
+        borderRadius: 5,
+        padding: 12,
+        fontSize: 16,
+        marginVertical: 10
+    },
+
+    acoes: {
+    flexDirection: 'row',
+    gap: 10,
+    marginBottom: 10
+    },
+
+    botao: {
+        padding: 12,
+        borderRadius: 5,
+        borderWidth: 1
+    },
+
+    botaoPrincipal: {
+        backgroundColor: '#3D566E',
+        borderColor: '#627D94'
+    },
+
+    botaoSecundario: {
+        backgroundColor: '#333333',
+        borderColor: '#555555'
+    },
+
+    textoBotao: {
+        color: '#F5F5F5',
+        fontWeight: 'bold',
+        textAlign: 'center'
+    },
+
+    botaoLinha: {
+        flex: 1
+    }
+    
+});

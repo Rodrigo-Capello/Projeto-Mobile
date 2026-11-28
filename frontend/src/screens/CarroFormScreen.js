@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { View, Text, TextInput, Button, Alert } from 'react-native';
+import { ScrollView, Text, TextInput, TouchableOpacity, Alert, StyleSheet } from 'react-native';
 import api from '../services/api';
 
 export default function CarroFormScreen({ navigation, route }) {
@@ -47,49 +47,103 @@ export default function CarroFormScreen({ navigation, route }) {
     }
 
     return (
-        <View>
-            <Text>Marca</Text>
+        <ScrollView
+            style={styles.container}
+            keyboardShouldPersistTaps="handled"
+            automaticallyAdjustKeyboardInsets={true}
+        >
+            <Text style={styles.label}>Marca</Text>
             <TextInput
+                style={styles.input}
                 value={marca}
                 onChangeText={setMarca}
             />
 
-            <Text>Modelo</Text>
+            <Text style={styles.label}>Modelo</Text>
             <TextInput
+                style={styles.input}
                 value={modelo}
                 onChangeText={setModelo}
             />
 
-            <Text>Ano</Text>
+            <Text style={styles.label}>Ano</Text>
             <TextInput
+                style={styles.input}
                 value={ano}
                 onChangeText={setAno}
                 keyboardType="numeric"
             />
 
-            <Text>Placa</Text>
+            <Text style={styles.label}>Placa</Text>
             <TextInput
+                style={styles.input}
                 value={placa}
                 onChangeText={setPlaca}
             />
 
-            <Text>Cor (opcional)</Text>
+            <Text style={styles.label}>Cor (opcional)</Text>
             <TextInput
+                style={styles.input}
                 value={cor}
                 onChangeText={setCor}
             />
 
-            <Text>Preço</Text>
+            <Text style={styles.label}>Preço</Text>
             <TextInput
+                style={styles.input}
                 value={preco}
                 onChangeText={setPreco}
                 keyboardType="decimal-pad"
             />
 
-            <Button
-                title="Salvar"
+            <TouchableOpacity
+                style={styles.botao}
                 onPress={salvarCarro}
-            />
-        </View>
+            >
+                <Text style={styles.textoBotao}>Salvar</Text>
+            </TouchableOpacity>
+        </ScrollView>
     );
 }
+
+
+const styles = StyleSheet.create({
+    container: {
+        flex: 1,
+        backgroundColor: '#121212',
+        padding: 16
+    },
+    
+    label: {
+        color: '#F5F5F5',
+        fontSize: 16,
+        marginBottom: 6
+    },
+
+    input: {
+        backgroundColor: '#1E1E1E',
+        color: '#F5F5F5',
+        borderWidth: 1,
+        borderColor: '#444444',
+        borderRadius: 5,
+        padding: 12,
+        fontSize: 16,
+        marginBottom: 14
+    },
+
+    botao: {
+        backgroundColor: '#3D566E',
+        borderColor: '#627D94',
+        borderWidth: 1,
+        borderRadius: 5,
+        padding: 12,
+        marginTop: 6,
+        marginBottom: 16
+    },
+
+    textoBotao: {
+        color: '#F5F5F5',
+        fontWeight: 'bold',
+        textAlign: 'center'
+    }
+});
