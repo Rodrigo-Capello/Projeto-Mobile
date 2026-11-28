@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { View, Text, TextInput, Button } from 'react-native';
+import { View, Text, TextInput, Button, Alert } from 'react-native';
 import api from '../services/api';
 
 export default function CarroFormScreen({ navigation, route }) {
@@ -24,15 +24,25 @@ export default function CarroFormScreen({ navigation, route }) {
         try {
             if (carro) {
                 await api.put(`/carros/${carro.id}`, dadosCarro);
-                console.log('Carro atualizado com sucesso');
+                Alert.alert('Atualizado', 'Carro atualizado com sucesso');
             } else {
                 await api.post('/carros', dadosCarro);
-                console.log('Carro cadastrado com sucesso');
+                Alert.alert('Cadastrado', 'Carro cadastrado com sucesso');
             }
 
             navigation.goBack();
         } catch (error) {
-            console.error(error);
+            const erros = error.response?.data?.errors;
+
+            if (erros) {
+                const mensagem = Object.entries(erros)
+                    .map(([campo, mensagem]) => `${campo}: ${mensagem}`)
+                    .join('\n');
+
+                Alert.alert('Erro', mensagem);
+            } else {
+                Alert.alert('Erro', 'Não foi possível salvar o carro.');
+            }
         }
     }
 

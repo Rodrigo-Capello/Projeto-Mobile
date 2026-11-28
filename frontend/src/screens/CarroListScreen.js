@@ -1,6 +1,6 @@
 import { useState, useCallback } from 'react';
 import { useFocusEffect } from '@react-navigation/native';
-import { View, FlatList, Button, TextInput } from 'react-native';
+import { View, FlatList, Button, TextInput, Alert } from 'react-native';
 import api from '../services/api';
 import CarroItem from '../components/CarroItem';
 
@@ -13,17 +13,23 @@ export default function CarroListScreen({ navigation }) {
             const response = await api.get('/carros');
             setCarros(response.data);
         } catch (error) {
-            console.error(error);
+            Alert.alert('Erro', 'Não foi possível carregar os carros.');
         }
     }
 
     async function excluirCarro(id) {
         try {
             await api.delete(`/carros/${id}`);
-            console.log('Carro excluído com sucesso');
+            Alert.alert('Excluído', 'Carro excluído com sucesso');
             carregarCarros();
         } catch (error) {
-            console.error(error);
+            const erros = error.response?.data?.errors;
+
+            if (erros?.general) {
+                Alert.alert('Erro', erros.general);
+            } else {
+                Alert.alert('Erro', 'Não foi possível excluir o carro.');
+            }
         }
     }
 
@@ -34,7 +40,7 @@ export default function CarroListScreen({ navigation }) {
             });
             setCarros(response.data);
         } catch (error) {
-            console.error(error);
+            Alert.alert('Erro', 'Não foi possível pesquisar.');
         }
     }
 
@@ -45,10 +51,27 @@ export default function CarroListScreen({ navigation }) {
             });
             setCarros(response.data);
         } catch (error) {
-            console.error(error);
+            Alert.alert('Erro', 'Não foi possível ordenar os carros.');
         }
     }
 
+    function confirmarExclusao(id) {
+        Alert.alert(
+            'Confirmar exclusão',
+            'Deseja realmente excluir este carro?',
+            [
+                {
+                    text: 'Cancelar',
+                    style: 'cancel'
+                },
+                {
+                    text: 'Excluir',
+                    onPress: () => excluirCarro(id),
+                    style: 'destructive'
+                }
+            ]
+        );
+    }
     useFocusEffect(
         useCallback(() => {
             carregarCarros();
@@ -98,7 +121,7 @@ export default function CarroListScreen({ navigation }) {
                     <CarroItem
                         carro={item}
                         onEditar={carro => navigation.navigate('CarroForm', { carro })}
-                        onExcluir={excluirCarro}
+                        onExcluir={confirmarExclusao}
                     />
                 )}
             />
