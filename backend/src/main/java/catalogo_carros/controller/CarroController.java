@@ -26,52 +26,25 @@ public class CarroController {
 
     @PostMapping("/carros")
     public ResponseEntity<Carro> salvarCarro(@Valid @RequestBody Carro carro) {
-
-        if (carroService.placaPertenceAOutroCarro(carro.getPlaca(), null)) {
-            return ResponseEntity.status(HttpStatus.CONFLICT).build();
-        }
-
-        carro.setId(null);
-        Carro carroSalvo = carroService.salvar(carro);
-
+        Carro carroSalvo = carroService.cadastrarCarro(carro);
         return ResponseEntity.status(HttpStatus.CREATED).body(carroSalvo);
     }
 
     @GetMapping("/carros/{id}")
     public ResponseEntity<Carro> buscarCarro(@PathVariable Long id) {
-
-        return carroService.buscarPorId(id)
-                .map(ResponseEntity::ok)
-                .orElse(ResponseEntity.notFound().build());
+        return ResponseEntity.ok(carroService.buscarPorId(id));
     }
 
     @PutMapping("/carros/{id}")
-    public ResponseEntity<Carro> atualizarCarro(@PathVariable Long id,
-                                                @Valid @RequestBody Carro carro) {
+    public ResponseEntity<Carro> atualizarCarro(
+            @PathVariable Long id, @Valid @RequestBody Carro carro) {
 
-        if (carroService.buscarPorId(id).isEmpty()) {
-            return ResponseEntity.notFound().build();
-        }
-
-        if (carroService.placaPertenceAOutroCarro(carro.getPlaca(), id)) {
-            return ResponseEntity.status(HttpStatus.CONFLICT).build();
-        }
-
-        carro.setId(id);
-        Carro carroAtualizado = carroService.salvar(carro);
-
-        return ResponseEntity.ok(carroAtualizado);
+        return ResponseEntity.ok(carroService.atualizarCarro(id, carro));
     }
 
     @DeleteMapping("/carros/{id}")
     public ResponseEntity<Void> excluirCarro(@PathVariable Long id) {
-
-        if (carroService.buscarPorId(id).isEmpty()) {
-            return ResponseEntity.notFound().build();
-        }
-
-        carroService.excluir(id);
-
+        carroService.excluirCarro(id);
         return ResponseEntity.noContent().build();
     }
 
