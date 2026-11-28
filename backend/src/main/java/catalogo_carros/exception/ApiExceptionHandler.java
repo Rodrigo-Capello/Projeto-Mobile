@@ -42,7 +42,7 @@ public class ApiExceptionHandler {
         body.put("status", HttpStatus.BAD_REQUEST.value());
 
         Map<String, String> errors = new HashMap<>();
-        errors.put("placa", ex.getMessage());
+        errors.put("placa", "Já existe um carro cadastrado com essa placa");
         body.put("errors", errors);
 
         return ResponseEntity.badRequest().body(body);
