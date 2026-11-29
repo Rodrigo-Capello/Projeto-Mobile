@@ -70,8 +70,9 @@ export default function CarroFormScreen({ navigation, route }) {
             <TextInput
                 style={styles.input}
                 value={ano}
+                maxLength={4}
                 onChangeText={setAno}
-                keyboardType="numeric"
+                keyboardType="number-pad"
             />
 
             <Text style={styles.label}>Placa</Text>
@@ -93,7 +94,7 @@ export default function CarroFormScreen({ navigation, route }) {
                 style={styles.input}
                 value={preco}
                 onChangeText={setPreco}
-                keyboardType="decimal-pad"
+                keyboardType="number-pad"
             />
 
             <TouchableOpacity
@@ -113,7 +114,7 @@ const styles = StyleSheet.create({
         backgroundColor: '#121212',
         padding: 16
     },
-    
+
     label: {
         color: '#F5F5F5',
         fontSize: 16,

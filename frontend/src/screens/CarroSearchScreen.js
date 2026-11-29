@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { ScrollView, Text, TextInput, TouchableOpacity } from 'react-native';
+import { ScrollView, Text, TextInput, TouchableOpacity, View, StyleSheet } from 'react-native';
 
 export default function CarroSearchScreen({ navigation }) {
     const [marca, setMarca] = useState('');
@@ -39,40 +39,115 @@ export default function CarroSearchScreen({ navigation }) {
 
     return (
         <ScrollView
+            style={styles.container}
             keyboardShouldPersistTaps="handled"
             automaticallyAdjustKeyboardInsets={true}
         >
-            <Text>Marca</Text>
-            <TextInput value={marca} onChangeText={setMarca} />
+            <Text style={styles.label}>Marca</Text>
+            <TextInput style={styles.input} value={marca} onChangeText={setMarca} />
 
-            <Text>Modelo</Text>
-            <TextInput value={modelo} onChangeText={setModelo} />
+            <Text style={styles.label}>Modelo</Text>
+            <TextInput style={styles.input} value={modelo} onChangeText={setModelo} />
 
-            <Text>Placa</Text>
-            <TextInput value={placa} onChangeText={setPlaca} />
+            <Text style={styles.label}>Placa</Text>
+            <TextInput style={styles.input} value={placa} onChangeText={setPlaca} />
 
-            <Text>Cor</Text>
-            <TextInput value={cor} onChangeText={setCor} />
+            <Text style={styles.label}>Cor</Text>
+            <TextInput style={styles.input} value={cor} onChangeText={setCor} />
 
-            <Text>Ano mínimo</Text>
-            <TextInput value={anoMin} onChangeText={setAnoMin} keyboardType="numeric" />
+            <View style={styles.linha}>
+                <View style={styles.coluna}>
+                    <Text style={styles.label}>Ano mínimo</Text>
+                    <TextInput style={styles.input} value={anoMin} onChangeText={setAnoMin} keyboardType="number-pad" />
+                </View>
 
-            <Text>Ano máximo</Text>
-            <TextInput value={anoMax} onChangeText={setAnoMax} keyboardType="numeric" />
+                <View style={styles.coluna}>
+                    <Text style={styles.label}>Ano máximo</Text>
+                    <TextInput style={styles.input} value={anoMax} onChangeText={setAnoMax} keyboardType="number-pad" />
+                </View>
+            </View>
 
-            <Text>Preço mínimo</Text>
-            <TextInput value={precoMin} onChangeText={setPrecoMin} keyboardType="decimal-pad" />
+            <View style={styles.linha}>
+                <View style={styles.coluna}>
+                    <Text style={styles.label}>Preço mínimo</Text>
+                    <TextInput style={styles.input} value={precoMin} onChangeText={setPrecoMin} keyboardType="number-pad" />
+                </View>
 
-            <Text>Preço máximo</Text>
-            <TextInput value={precoMax} onChangeText={setPrecoMax} keyboardType="decimal-pad" />
+                <View style={styles.coluna}>
+                    <Text style={styles.label}>Preço máximo</Text>
+                    <TextInput style={styles.input} value={precoMax} onChangeText={setPrecoMax} keyboardType="number-pad" />
+                </View>
+            </View>
 
-            <TouchableOpacity onPress={pesquisarCarros}>
-                <Text>Pesquisar</Text>
-            </TouchableOpacity>
+            <View style={styles.linha}>
+                <TouchableOpacity style={[styles.botao, styles.botaoPrincipal]} onPress={pesquisarCarros}>
+                    <Text style={styles.textoBotao}>Pesquisar</Text>
+                </TouchableOpacity>
 
-            <TouchableOpacity onPress={limparFiltros}>
-                <Text>Limpar filtros</Text>
-            </TouchableOpacity>
+                <TouchableOpacity style={[styles.botao, styles.botaoSecundario]} onPress={limparFiltros}>
+                    <Text style={styles.textoBotao}>Limpar filtros</Text>
+                </TouchableOpacity>
+            </View>
         </ScrollView>
     );
 }
+
+
+const styles = StyleSheet.create({
+    container: {
+        flex: 1,
+        backgroundColor: '#121212',
+        padding: 16
+    },
+
+    label: {
+        color: '#F5F5F5',
+        fontSize: 16,
+        marginBottom: 6
+    },
+
+    input: {
+        backgroundColor: '#1E1E1E',
+        color: '#F5F5F5',
+        borderWidth: 1,
+        borderColor: '#444444',
+        borderRadius: 5,
+        padding: 12,
+        fontSize: 16,
+        marginBottom: 14
+    },
+
+    linha: {
+        flexDirection: 'row',
+        gap: 10
+    },
+
+    coluna: {
+        flex: 1
+    },
+
+    botao: {
+        flex: 1,
+        padding: 12,
+        borderRadius: 5,
+        borderWidth: 1,
+        marginTop: 6,
+        marginBottom: 16
+    },
+
+    botaoPrincipal: {
+        backgroundColor: '#3D566E',
+        borderColor: '#627D94'
+    },
+
+    botaoSecundario: {
+        backgroundColor: '#333333',
+        borderColor: '#555555'
+    },
+
+    textoBotao: {
+        color: '#F5F5F5',
+        fontWeight: 'bold',
+        textAlign: 'center'
+    }
+});

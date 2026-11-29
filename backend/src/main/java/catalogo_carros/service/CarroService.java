@@ -24,6 +24,11 @@ public class CarroService {
 
     public Carro cadastrarCarro(Carro carro) {
         carro.setId(null);
+        carro.setMarca(capitalizar(carro.getMarca()));
+        carro.setModelo(capitalizar(carro.getModelo()));
+        carro.setPlaca(carro.getPlaca().toUpperCase());
+        carro.setCor(capitalizar(carro.getCor()));
+
         return carroRepository.save(carro);
     }
 
@@ -44,11 +49,11 @@ public class CarroService {
         Carro carro = carroRepository.findById(id)
                 .orElseThrow(() -> new CarroNaoEncontradoException(id));
 
-        carro.setMarca(carroAtualizado.getMarca());
-        carro.setModelo(carroAtualizado.getModelo());
+        carro.setMarca(capitalizar(carroAtualizado.getMarca()));
+        carro.setModelo(capitalizar(carroAtualizado.getModelo()));
         carro.setAno(carroAtualizado.getAno());
-        carro.setPlaca(carroAtualizado.getPlaca());
-        carro.setCor(carroAtualizado.getCor());
+        carro.setPlaca(carroAtualizado.getPlaca().toUpperCase());
+        carro.setCor(capitalizar(carroAtualizado.getCor()));
         carro.setPreco(carroAtualizado.getPreco());
 
         return carroRepository.save(carro);
@@ -77,5 +82,14 @@ public class CarroService {
                 marca, modelo, placa, cor,
                 anoMin, anoMax, precoMin, precoMax, sort
         );
+    }
+
+    private String capitalizar(String texto) {
+        if (texto == null || texto.isBlank()) {
+            return texto;
+        }
+
+        return texto.substring(0, 1).toUpperCase()
+                + texto.substring(1).toLowerCase();
     }
 }

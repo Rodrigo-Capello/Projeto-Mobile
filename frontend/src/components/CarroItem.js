@@ -8,7 +8,7 @@ export default function CarroItem({ carro, onEditar, onExcluir }) {
                     <Text style={styles.titulo}>
                         {carro.marca} {carro.modelo}
                     </Text>
-                    <Text style={styles.preco}>R$ {carro.preco}</Text>
+                    <Text style={styles.preco}>R$ {carro.preco.toFixed(2).replace('.', ',')}</Text>
                 </View>
 
                 <View style={styles.detalhes}>
