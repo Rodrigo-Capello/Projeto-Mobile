@@ -79,39 +79,34 @@ export default function CarroListScreen({ navigation, route }) {
 
     return (
         <View style={styles.container}>
-            <TouchableOpacity
-                style={[styles.botao, styles.botaoPrincipal]}
-                onPress={() => navigation.navigate('CarroForm')}
-            >
-                <Text style={styles.textoBotao}>Cadastrar carro</Text>
-            </TouchableOpacity>
-
-            <TouchableOpacity
-                style={[styles.botao, styles.botaoSecundario]}
-                onPress={() => navigation.navigate('CarroSearch')}
-            >
-                <Text style={styles.textoBotao}>Pesquisa avançada</Text>
-            </TouchableOpacity>
-
             <View style={styles.acoes}>
                 <TouchableOpacity
-                    style={[styles.botao, styles.botaoSecundario, styles.botaoLinha]}
+                    style={[styles.botao, styles.botaoSecundario, styles.botaoPesquisa]}
+                    onPress={() => navigation.navigate('CarroSearch')}
+                >
+                    <Text style={styles.textoBotao}>Pesquisar</Text>
+                </TouchableOpacity>
+
+                <TouchableOpacity
+                    style={[styles.botao, styles.botaoSecundario, styles.botaoMostrarTodos]}
                     onPress={mostrarTodos}
                 >
                     <Text style={styles.textoBotao}>Mostrar todos</Text>
                 </TouchableOpacity>
             </View>
 
-            <View style={styles.acoes}>
+            <View style={styles.ordenacao}>
+                <Text style={styles.textoOrdenacao}>Ordenar:</Text>
+
                 <TouchableOpacity
-                    style={[styles.botao, styles.botaoSecundario, styles.botaoLinha]}
+                    style={[styles.botaoOrdenacao, styles.botaoLinha]}
                     onPress={() => ordenarCarros('asc')}
                 >
                     <Text style={styles.textoBotao}>Menor preço</Text>
                 </TouchableOpacity>
 
                 <TouchableOpacity
-                    style={[styles.botao, styles.botaoSecundario, styles.botaoLinha]}
+                    style={[styles.botaoOrdenacao, styles.botaoLinha]}
                     onPress={() => ordenarCarros('desc')}
                 >
                     <Text style={styles.textoBotao}>Maior preço</Text>
@@ -121,6 +116,7 @@ export default function CarroListScreen({ navigation, route }) {
             <FlatList
                 data={carros}
                 keyExtractor={item => item.id.toString()}
+                contentContainerStyle={styles.conteudoLista}
                 renderItem={({ item }) => (
                     <CarroItem
                         carro={item}
@@ -129,6 +125,13 @@ export default function CarroListScreen({ navigation, route }) {
                     />
                 )}
             />
+
+            <TouchableOpacity
+                style={styles.botaoFlutuante}
+                onPress={() => navigation.navigate('CarroForm')}
+            >
+                <Text style={styles.textoFlutuante}>+</Text>
+            </TouchableOpacity>
         </View>
     );
 }
@@ -164,11 +167,6 @@ const styles = StyleSheet.create({
         borderWidth: 1
     },
 
-    botaoPrincipal: {
-        backgroundColor: '#3D566E',
-        borderColor: '#627D94'
-    },
-
     botaoSecundario: {
         backgroundColor: '#333333',
         borderColor: '#555555'
@@ -182,6 +180,56 @@ const styles = StyleSheet.create({
 
     botaoLinha: {
         flex: 1
-    }
+    },
+
+    botaoPesquisa: {
+        flex: 3
+    },
+
+    botaoMostrarTodos: {
+        flex: 2
+    },
+
+    ordenacao: {
+        flexDirection: 'row',
+        alignItems: 'center',
+        gap: 10,
+        marginBottom: 12
+    },
+
+    textoOrdenacao: {
+        color: '#BBBBBB',
+        fontSize: 14
+    },
+
+    botaoOrdenacao: {
+        padding: 8,
+        borderWidth: 1,
+        borderColor: '#444444',
+        borderRadius: 5
+    },
+    
+    botaoFlutuante: {
+        position: 'absolute',
+        bottom: 40,
+        right: 24,
+        width: 60,
+        height: 60,
+        borderRadius: 30,
+        backgroundColor: '#3D566E',
+        borderWidth: 1,
+        borderColor: '#627D94',
+        alignItems: 'center',
+        justifyContent: 'center'
+    },
+
+    textoFlutuante: {
+        color: '#F5F5F5',
+        fontSize: 32
+    },
+
+    conteudoLista: {
+        paddingBottom: 90
+    },
     
 });
