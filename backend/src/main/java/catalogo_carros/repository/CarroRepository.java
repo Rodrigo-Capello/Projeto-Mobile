@@ -7,7 +7,6 @@ import org.springframework.data.repository.query.Param;
 import org.springframework.data.domain.Sort;
 import java.util.List;
 
-
 public interface CarroRepository extends JpaRepository<Carro, Long> {
 
     @Query("""

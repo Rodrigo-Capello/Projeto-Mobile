@@ -46,8 +46,7 @@ public class CarroService {
     }
 
     public Carro atualizarCarro(Long id, Carro carroAtualizado) {
-        Carro carro = carroRepository.findById(id)
-                .orElseThrow(() -> new CarroNaoEncontradoException(id));
+        Carro carro = buscarPorId(id);
 
         carro.setMarca(capitalizar(carroAtualizado.getMarca()));
         carro.setModelo(capitalizar(carroAtualizado.getModelo()));

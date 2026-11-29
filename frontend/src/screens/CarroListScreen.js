@@ -1,13 +1,13 @@
 import { useState, useCallback } from 'react';
 import { useFocusEffect } from '@react-navigation/native';
-import { View, FlatList, Text, TouchableOpacity, TextInput, Alert, StyleSheet } from 'react-native';
+import { View, FlatList, Text, TouchableOpacity, Alert, StyleSheet } from 'react-native';
 import api from '../services/api';
 import CarroItem from '../components/CarroItem';
 
 export default function CarroListScreen({ navigation, route }) {
     const [carros, setCarros] = useState([]);
-    const [filtros, setFiltros] = useState({});
     const [direcao, setDirecao] = useState(null);
+    const filtros = route.params?.filtros;
 
     async function carregarCarros(filtrosAtuais = filtros, direcaoAtual = direcao) {
         try {
@@ -64,17 +64,13 @@ export default function CarroListScreen({ navigation, route }) {
 
     function mostrarTodos() {
         navigation.setParams({ filtros: undefined });
-        setFiltros({});
         setDirecao(null);
     }
 
     useFocusEffect(
         useCallback(() => {
-            const novosFiltros = route.params?.filtros ?? filtros;
-
-            setFiltros(novosFiltros);
-            carregarCarros(novosFiltros, direcao);
-        }, [route.params?.filtros, filtros, direcao])
+            carregarCarros(filtros, direcao);
+        }, [filtros, direcao])
     );
 
     return (
@@ -144,21 +140,10 @@ const styles = StyleSheet.create({
         padding: 12
     },
 
-    input: {
-        backgroundColor: '#1E1E1E',
-        color: '#F5F5F5',
-        borderWidth: 1,
-        borderColor: '#444444',
-        borderRadius: 5,
-        padding: 12,
-        fontSize: 16,
-        marginVertical: 10
-    },
-
     acoes: {
-    flexDirection: 'row',
-    gap: 10,
-    marginBottom: 10
+        flexDirection: 'row',
+        gap: 10,
+        marginBottom: 10
     },
 
     botao: {

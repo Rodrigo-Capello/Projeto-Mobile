@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { ScrollView, Text, TextInput, TouchableOpacity, View, StyleSheet } from 'react-native';
+import { ScrollView, Text, TextInput, TouchableOpacity, View, StyleSheet, Alert } from 'react-native';
 
 export default function CarroSearchScreen({ navigation }) {
     const [marca, setMarca] = useState('');
@@ -12,6 +12,17 @@ export default function CarroSearchScreen({ navigation }) {
     const [precoMax, setPrecoMax] = useState('');
 
     function pesquisarCarros() {
+
+        if (anoMin !== '' && anoMax !== '' && Number(anoMin) > Number(anoMax)) {
+            Alert.alert('Erro', 'Ano mínimo maior que o ano máximo.');
+            return;
+        }
+
+        if (precoMin !== '' && precoMax !== '' && Number(precoMin) > Number(precoMax)) {
+            Alert.alert('Erro', 'Preço mínimo maior que o preço máximo.');
+            return;
+        }
+
         const filtros = {};
 
         if (marca !== '') filtros.marca = marca;
@@ -58,12 +69,12 @@ export default function CarroSearchScreen({ navigation }) {
             <View style={styles.linha}>
                 <View style={styles.coluna}>
                     <Text style={styles.label}>Ano mínimo</Text>
-                    <TextInput style={styles.input} value={anoMin} onChangeText={setAnoMin} keyboardType="number-pad" />
+                    <TextInput style={styles.input} value={anoMin} onChangeText={setAnoMin} keyboardType="number-pad" maxLength={4}/>
                 </View>
 
                 <View style={styles.coluna}>
                     <Text style={styles.label}>Ano máximo</Text>
-                    <TextInput style={styles.input} value={anoMax} onChangeText={setAnoMax} keyboardType="number-pad" />
+                    <TextInput style={styles.input} value={anoMax} onChangeText={setAnoMax} keyboardType="number-pad" maxLength={4}/>
                 </View>
             </View>
 

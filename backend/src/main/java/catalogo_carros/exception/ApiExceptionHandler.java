@@ -37,6 +37,7 @@ public class ApiExceptionHandler {
     public ResponseEntity<Object> handleDataIntegrity(
             DataIntegrityViolationException ex) {
 
+
         Map<String, Object> body = new HashMap<>();
         body.put("timestamp", LocalDateTime.now());
         body.put("status", HttpStatus.BAD_REQUEST.value());

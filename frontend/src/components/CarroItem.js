@@ -67,8 +67,8 @@ const styles = StyleSheet.create({
     },
 
     acoes: {
-    flexDirection: 'row',
-    gap: 10
+        flexDirection: 'row',
+        gap: 10
     },
 
     botao: {
@@ -95,10 +95,10 @@ const styles = StyleSheet.create({
     },
 
     informacoes: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    marginBottom: 12,
-    gap: 10
+        flexDirection: 'row',
+        alignItems: 'center',
+        marginBottom: 12,
+        gap: 10
     },
 
     principal: {
